@@ -1,0 +1,281 @@
+import os
+import random
+
+from contextlib import asynccontextmanager
+from fastapi import FastAPI, Request, UploadFile
+from sqlalchemy import text, delete, desc
+from sqlalchemy.future import select
+
+from .models import Base, User, Tweet, Media, Like, Follow
+from .schemas import BaseTweet, TweetIn, BaseUser
+from .database import engine, session
+
+
+# @app.on_event("startup")
+# async def startup():
+#     async with engine.begin() as conn:
+#         await conn.run_sync(Base.metadata.create_all)
+#         # await load_demo_db()
+#
+#
+# @app.on_event("shutdown")
+# async def shutdown():
+#     await session.close()
+#     await engine.dispose()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+        # await load_demo_db()
+    yield
+    await session.close()
+    await engine.dispose()
+
+
+app = FastAPI(lifespan=lifespan)
+
+
+@app.get("/")
+def hello_world():
+    return "Hello World!", 200
+
+
+@app.post('/api/users')
+async def users(user: BaseUser, request: Request) -> dict:
+    new_user = User(name=user.name)
+    async with session.begin():
+        session.add(new_user)
+
+    return {"result": True}
+
+
+@app.post("/api/tweets", response_model=TweetIn)
+async def tweets(tweet: BaseTweet, request: Request) -> dict:
+    client = int(request.headers.get('Api-key'))
+    new_tweet = Tweet(
+        content=tweet.content,
+        author_id=client
+    )
+    async with session.begin():
+        medias = await session.execute(select(Media).where(Media.id.in_(tweet.medias_id)))
+        medias_list = medias.scalars().all()
+        new_tweet.medias = medias_list
+        session.add(new_tweet)
+    return {"result": True, "tweet_id": new_tweet.id}
+
+
+@app.post("/api/medias")
+async def medias(request: Request, file: UploadFile):
+    client = int(request.headers.get('Api-key'))
+    file_dir = os.path.join(os.curdir, "media", str(client))
+    if not os.path.exists(file_dir):
+        os.makedirs(file_dir)
+    file_path = os.path.join(file_dir, file.filename)
+    if os.path.exists(file_path):
+        random_text = "".join([random.choice("abcdefghijklmnop") for _ in range(6)])
+        file_path = os.path.join(file_dir, random_text + "_" + file.filename)
+    file_body = await file.read()
+    with open(file_path, mode="wb") as file:
+        file.write(file_body)
+
+    new_media = Media(file=file_path)
+    async with session.begin():
+        session.add(new_media)
+
+    return {"result": True, "media_id": new_media.id}
+
+
+@app.delete("/api/tweets/{tweet_id}")
+async def tweets(tweet_id: int, request: Request):
+    client = int(request.headers.get('Api-key'))
+    async with session.begin():
+        deleted_tweet = await session.execute(select(Tweet).where(
+            Tweet.id == tweet_id, Tweet.author_id == client
+        ))
+        await session.delete(deleted_tweet.unique().scalars().one_or_none())
+        if not deleted_tweet:
+            return {"result": False,
+                    "error_type": "TweetOwnerError",
+                    "error_message": "You can not delete this tweet"
+                    }
+    return {"result": True}
+
+
+@app.post("/api/tweets/{tweet_id}/likes")
+async def likes(tweet_id: int, request: Request):
+    client = int(request.headers.get('Api-key'))
+    new_like = Like(
+        user_id=client,
+        tweet_id=tweet_id
+    )
+    async with session.begin():
+        session.add(new_like)
+
+    return {"result": True}
+
+
+@app.delete("/api/tweets/{tweet_id}/likes")
+async def likes(tweet_id: int, request: Request):
+    client = int(request.headers.get('Api-key'))
+    async with session.begin():
+        deleted_like = await session.execute(delete(Like).where(
+            Like.tweet_id == tweet_id, Like.user_id == client
+        ))
+
+    return {"result": True}
+
+
+@app.post("/api/users/{user_id}/follow")
+async def follows(user_id: int, request: Request):
+    client = int(request.headers.get('Api-key'))
+    if user_id == client:
+        return {
+            "result": False,
+            "error_type": "FollowError",
+            "error_message": "You can follow yourself"
+        }
+
+    async with session.begin():
+        new_follower = Follow(follower_id=client, following_id=user_id)
+        session.add(new_follower)
+        await session.commit()
+
+    return {
+        "user": True
+    }
+
+
+@app.delete("/api/users/{user_id}/follow")
+async def follows(user_id: int, request: Request):
+    client = int(request.headers.get('Api-key'))
+    if user_id == client:
+        return {
+            "result": False,
+            "error_type": "FollowError",
+            "error_message": "You can unfollow yourself"
+        }
+    async with session.begin():
+        unfollow = await session.execute(delete(Follow).where(
+            Follow.follower_id == client, Follow.following_id == user_id
+        ))
+
+    return {"result": True}
+
+
+@app.get("/api/tweets")
+async def tweets(request: Request):
+    client = int(request.headers.get('Api-key'))
+    async with session.begin():
+        follows = await session.execute(select(Follow.following_id).where(Follow.follower_id == client))
+        follow_list = follows.scalars().all()
+        tweets = await session.execute(
+            select(Tweet).where(Tweet.author_id.in_(follow_list))
+            .order_by(desc(Tweet.count_likes))
+        )
+        tweet_list = tweets.unique().scalars().all()
+        print("TWEET LIST:", [tweet for tweet in tweet_list])
+    return {
+        "result": True,
+        "tweets": [
+            {
+                "id": item.id,
+                "content": item.content,
+                "attachments": [med.file for med in item.medias],
+                "author": {"id": item.author.id, "name": item.author.name},
+                "likes": [{"id": like.user.id, "name": like.user.name} for like in item.likes]
+            }
+            for item in tweet_list
+        ]
+    }
+
+
+@app.get("/api/users/me")
+async def users(request: Request):
+    client = int(request.headers.get('Api-key'))
+    async with session.begin():
+        user_row = await session.execute(select(User).where(User.id == client))
+        user = user_row.unique().scalars().one()
+        followers = await session.execute(
+            select(User).where(User.id.in_([fol.follower_id for fol in user.followers]))
+        )
+        followers_lisr = followers.unique().scalars().all()
+        followings = await session.execute(
+            select(User).where(User.id.in_([fol.following_id for fol in user.followings]))
+        )
+        followings_lisr = followings.unique().scalars().all()
+
+    return {
+        "result": True,
+        "user": {
+            "id": user.id,
+            "name": user.name,
+            "followers": [{"id": fol.id, "name": fol.name} for fol in followers_lisr],
+            "followings": [{"id": fol.id, "name": fol.name} for fol in followings_lisr]
+        }
+    }
+
+
+@app.get("/api/users/{user_id}")
+async def users(user_id: int):
+    async with session.begin():
+        user_row = await session.execute(select(User).where(User.id == user_id))
+        user = user_row.unique().scalars().one()
+        followers = await session.execute(
+            select(User).where(User.id.in_([fol.follower_id for fol in user.followers]))
+        )
+        followers_lisr = followers.unique().scalars().all()
+        followings = await session.execute(
+            select(User).where(User.id.in_([fol.following_id for fol in user.followings]))
+        )
+        followings_lisr = followings.unique().scalars().all()
+
+    return {
+        "result": True,
+        "user": {
+            "id": user.id,
+            "name": user.name,
+            "followers": [{"id": fol.id, "name": fol.name} for fol in followers_lisr],
+            "followings": [{"id": fol.id, "name": fol.name} for fol in followings_lisr]
+        }
+    }
+
+
+async def load_demo_db():
+    async with session.begin():
+        session.add_all([
+            User(name="Anna"),
+            User(name="Ben"),
+            User(name="Sophia"),
+            Media(file="./media/1/3.png")
+        ])
+        session.commit()
+        session.add_all([
+            Tweet(content="First tweet by user=1", author_id=1),
+            Tweet(content="Second tweet by user=1", author_id=1),
+            Tweet(content="Third tweet by user=1", author_id=1),
+            Tweet(content="Fourth tweet by user=2", author_id=2),
+            Tweet(content="Fifth tweet by user=2", author_id=2),
+            Tweet(content="Sixth tweet by user=2", author_id=2),
+            Tweet(content="Seventh tweet by user=3", author_id=3),
+            Tweet(content="Eighth tweet by user=3", author_id=3),
+            Tweet(content="Ninth tweet by user=3", author_id=3)
+        ])
+        session.commit()
+        session.add_all([
+            Like(tweet_id=4, user_id=1),
+            Like(tweet_id=8, user_id=1),
+            Like(tweet_id=2, user_id=2),
+            Like(tweet_id=8, user_id=2),
+            Like(tweet_id=1, user_id=3),
+            Like(tweet_id=4, user_id=3),
+            Like(tweet_id=8, user_id=3),
+            Follow(follower_id=1, following_id=2),
+            Follow(follower_id=1, following_id=3),
+            Follow(follower_id=2, following_id=1),
+            Follow(follower_id=2, following_id=3),
+            Follow(follower_id=3, following_id=2),
+            Follow(follower_id=3, following_id=1),
+        ])
+        session.commit()
