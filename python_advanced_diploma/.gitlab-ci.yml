@@ -73,9 +73,9 @@ unittest:
 black:
   stage: test
   script:
-    - black --diff --check app/
+    - black --diff --check src/
 
 isort:
   stage: test
   script:
-    - isort --check-only --diff --profile black app/
+    - isort --check-only --diff --profile black src/
