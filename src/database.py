@@ -1,11 +1,10 @@
-from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import declarative_base
 
+DB_URL = "postgresql+asyncpg://postgres:postgres@localhost:5432/tweeter_corp"
 
-DATABASE_URL = "postgresql+asyncpg://postgres:postgres@localhost:5432/tweeter_corp"
 
-
-engine = create_async_engine(DATABASE_URL, echo=True)
+engine = create_async_engine(DB_URL, echo=True)
 
 
 async_session = async_sessionmaker(

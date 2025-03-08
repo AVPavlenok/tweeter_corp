@@ -1,10 +1,9 @@
 from datetime import datetime
+from typing import Any, Dict
 
-from sqlalchemy import Column, DateTime, Integer, ForeignKey, String, Text, select, func
+from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text, func, select
 from sqlalchemy.ext.hybrid import hybrid_property
-from sqlalchemy.orm import relationship, backref
-
-from typing import Dict, Any
+from sqlalchemy.orm import relationship
 
 from .database import Base
 
@@ -45,7 +44,7 @@ class User(Base):
     )
 
     def __repr__(self):
-        return f'User id = {self.id}, name = {self.name}'
+        return f"User id = {self.id}, name = {self.name}"
 
     def to_json(self) -> Dict[str, Any]:
         return {c.name: getattr(self, c.name) for c in self.__table__.columns}
@@ -59,7 +58,7 @@ class Media(Base):
     tweet_id = Column(Integer, ForeignKey("tweets.id"), default=None)
 
     def __repr__(self):
-        return f'File id = {self.id}, file = {self.file}'
+        return f"File id = {self.id}, file = {self.file}"
 
     def to_json(self) -> Dict[str, Any]:
         return {c.name: getattr(self, c.name) for c in self.__table__.columns}
