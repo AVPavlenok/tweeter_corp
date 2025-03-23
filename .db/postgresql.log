@@ -13571,3 +13571,23 @@
 2025-03-23 13:10:10.388 UTC [43] LOG:  statement: COMMIT;
 2025-03-23 13:10:10.388 UTC [41] LOG:  statement: COMMIT;
 2025-03-23 13:10:10.388 UTC [42] LOG:  statement: COMMIT;
+2025-03-23 13:10:51.636 UTC [1] LOG:  received fast shutdown request
+2025-03-23 13:10:51.638 UTC [1] LOG:  aborting any active transactions
+2025-03-23 13:10:51.643 UTC [1] LOG:  background worker "logical replication launcher" (PID 34) exited with exit code 1
+2025-03-23 13:10:51.643 UTC [29] LOG:  shutting down
+2025-03-23 13:10:51.644 UTC [29] LOG:  checkpoint starting: shutdown immediate
+2025-03-23 13:10:51.653 UTC [29] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.001 s, total=0.010 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1B358A8, redo lsn=0/1B358A8
+2025-03-23 13:10:51.656 UTC [1] LOG:  database system is shut down
+2025-03-23 13:12:13.840 UTC [1] LOG:  starting PostgreSQL 17.4 (Debian 17.4-1.pgdg120+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+2025-03-23 13:12:13.841 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2025-03-23 13:12:13.841 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2025-03-23 13:12:13.841 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2025-03-23 13:12:13.845 UTC [31] LOG:  database system was shut down at 2025-03-23 13:10:51 UTC
+2025-03-23 13:12:13.854 UTC [1] LOG:  database system is ready to accept connections
+2025-03-23 13:12:25.629 UTC [1] LOG:  received fast shutdown request
+2025-03-23 13:12:25.631 UTC [1] LOG:  aborting any active transactions
+2025-03-23 13:12:25.632 UTC [1] LOG:  background worker "logical replication launcher" (PID 34) exited with exit code 1
+2025-03-23 13:12:25.633 UTC [29] LOG:  shutting down
+2025-03-23 13:12:25.634 UTC [29] LOG:  checkpoint starting: shutdown immediate
+2025-03-23 13:12:25.637 UTC [29] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.004 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1B35920, redo lsn=0/1B35920
+2025-03-23 13:12:25.640 UTC [1] LOG:  database system is shut down
