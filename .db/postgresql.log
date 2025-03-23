@@ -12903,3 +12903,671 @@
 	WHERE users.id IN ($1::INTEGER, $2::INTEGER)
 2025-03-23 12:24:27.122 UTC [42] DETAIL:  Parameters: $1 = '1', $2 = '3'
 2025-03-23 12:24:27.123 UTC [42] LOG:  statement: COMMIT;
+2025-03-23 12:29:22.775 UTC [29] LOG:  checkpoint starting: time
+2025-03-23 12:29:22.799 UTC [29] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.009 s, sync=0.001 s, total=0.026 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1B35698, redo lsn=0/1B35640
+2025-03-23 12:52:10.761 UTC [1] LOG:  received fast shutdown request
+2025-03-23 12:52:10.765 UTC [1] LOG:  aborting any active transactions
+2025-03-23 12:52:10.768 UTC [1] LOG:  background worker "logical replication launcher" (PID 34) exited with exit code 1
+2025-03-23 12:52:10.769 UTC [29] LOG:  shutting down
+2025-03-23 12:52:10.770 UTC [29] LOG:  checkpoint starting: shutdown immediate
+2025-03-23 12:52:10.776 UTC [29] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.007 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=0 kB; lsn=0/1B35748, redo lsn=0/1B35748
+2025-03-23 12:52:10.779 UTC [1] LOG:  database system is shut down
+2025-03-23 12:52:14.216 UTC [1] LOG:  starting PostgreSQL 17.4 (Debian 17.4-1.pgdg120+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+2025-03-23 12:52:14.216 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2025-03-23 12:52:14.216 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2025-03-23 12:52:14.217 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2025-03-23 12:52:14.221 UTC [31] LOG:  database system was shut down at 2025-03-23 12:52:10 UTC
+2025-03-23 12:52:14.226 UTC [1] LOG:  database system is ready to accept connections
+2025-03-23 12:52:14.651 UTC [38] LOG:  execute __asyncpg_stmt_1__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 12:52:14.651 UTC [38] DETAIL:  Parameters: $1 = '114'
+2025-03-23 12:52:14.651 UTC [36] LOG:  execute __asyncpg_stmt_1__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 12:52:14.651 UTC [36] DETAIL:  Parameters: $1 = '114'
+2025-03-23 12:52:14.651 UTC [35] LOG:  execute __asyncpg_stmt_1__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 12:52:14.651 UTC [35] DETAIL:  Parameters: $1 = '114'
+2025-03-23 12:52:14.651 UTC [37] LOG:  execute __asyncpg_stmt_1__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 12:52:14.651 UTC [37] DETAIL:  Parameters: $1 = '114'
+2025-03-23 12:52:14.652 UTC [35] LOG:  execute __asyncpg_stmt_2__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 12:52:14.652 UTC [35] DETAIL:  Parameters: $1 = '3802'
+2025-03-23 12:52:14.652 UTC [36] LOG:  execute __asyncpg_stmt_2__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 12:52:14.652 UTC [36] DETAIL:  Parameters: $1 = '3802'
+2025-03-23 12:52:14.652 UTC [38] LOG:  execute __asyncpg_stmt_2__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 12:52:14.652 UTC [38] DETAIL:  Parameters: $1 = '3802'
+2025-03-23 12:52:14.652 UTC [37] LOG:  execute __asyncpg_stmt_2__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 12:52:14.652 UTC [37] DETAIL:  Parameters: $1 = '3802'
+2025-03-23 12:52:14.652 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:14.652 UTC [35] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:14.652 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:14.652 UTC [38] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:14.653 UTC [36] LOG:  execute __asyncpg_stmt_3__: select pg_catalog.version()
+2025-03-23 12:52:14.653 UTC [35] LOG:  execute __asyncpg_stmt_3__: select pg_catalog.version()
+2025-03-23 12:52:14.653 UTC [37] LOG:  execute __asyncpg_stmt_3__: select pg_catalog.version()
+2025-03-23 12:52:14.653 UTC [38] LOG:  execute __asyncpg_stmt_3__: select pg_catalog.version()
+2025-03-23 12:52:14.655 UTC [37] LOG:  execute __asyncpg_stmt_4__: select current_schema()
+2025-03-23 12:52:14.655 UTC [38] LOG:  execute __asyncpg_stmt_4__: select current_schema()
+2025-03-23 12:52:14.655 UTC [36] LOG:  execute __asyncpg_stmt_4__: select current_schema()
+2025-03-23 12:52:14.655 UTC [35] LOG:  execute __asyncpg_stmt_4__: select current_schema()
+2025-03-23 12:52:14.655 UTC [35] LOG:  execute __asyncpg_stmt_5__: show transaction isolation level
+2025-03-23 12:52:14.655 UTC [37] LOG:  execute __asyncpg_stmt_5__: show transaction isolation level
+2025-03-23 12:52:14.655 UTC [36] LOG:  execute __asyncpg_stmt_5__: show transaction isolation level
+2025-03-23 12:52:14.655 UTC [38] LOG:  execute __asyncpg_stmt_5__: show transaction isolation level
+2025-03-23 12:52:14.655 UTC [37] LOG:  execute __asyncpg_stmt_6__: show standard_conforming_strings
+2025-03-23 12:52:14.656 UTC [36] LOG:  execute __asyncpg_stmt_6__: show standard_conforming_strings
+2025-03-23 12:52:14.656 UTC [37] LOG:  statement: ROLLBACK;
+2025-03-23 12:52:14.656 UTC [35] LOG:  execute __asyncpg_stmt_6__: show standard_conforming_strings
+2025-03-23 12:52:14.656 UTC [36] LOG:  statement: ROLLBACK;
+2025-03-23 12:52:14.656 UTC [38] LOG:  execute __asyncpg_stmt_6__: show standard_conforming_strings
+2025-03-23 12:52:14.656 UTC [35] LOG:  statement: ROLLBACK;
+2025-03-23 12:52:14.656 UTC [38] LOG:  statement: ROLLBACK;
+2025-03-23 12:52:14.658 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:14.658 UTC [38] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:14.658 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:14.659 UTC [35] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:14.664 UTC [37] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.664 UTC [37] DETAIL:  Parameters: $1 = 'follows', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.664 UTC [35] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.664 UTC [35] DETAIL:  Parameters: $1 = 'follows', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.664 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.664 UTC [36] DETAIL:  Parameters: $1 = 'follows', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.664 UTC [38] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.664 UTC [38] DETAIL:  Parameters: $1 = 'follows', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.665 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.665 UTC [36] DETAIL:  Parameters: $1 = 'users', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.665 UTC [35] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.665 UTC [35] DETAIL:  Parameters: $1 = 'users', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.665 UTC [38] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.665 UTC [38] DETAIL:  Parameters: $1 = 'users', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.665 UTC [37] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.665 UTC [37] DETAIL:  Parameters: $1 = 'users', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.665 UTC [35] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.665 UTC [35] DETAIL:  Parameters: $1 = 'medias', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.665 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.665 UTC [36] DETAIL:  Parameters: $1 = 'medias', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.665 UTC [38] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.665 UTC [38] DETAIL:  Parameters: $1 = 'medias', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.665 UTC [35] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.665 UTC [35] DETAIL:  Parameters: $1 = 'likes', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.665 UTC [38] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.665 UTC [38] DETAIL:  Parameters: $1 = 'likes', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.665 UTC [37] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.665 UTC [37] DETAIL:  Parameters: $1 = 'medias', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.665 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.665 UTC [36] DETAIL:  Parameters: $1 = 'likes', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.666 UTC [38] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.666 UTC [38] DETAIL:  Parameters: $1 = 'tweets', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.666 UTC [37] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.666 UTC [37] DETAIL:  Parameters: $1 = 'likes', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.666 UTC [35] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.666 UTC [35] DETAIL:  Parameters: $1 = 'tweets', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.666 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.666 UTC [36] DETAIL:  Parameters: $1 = 'tweets', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.666 UTC [35] LOG:  statement: COMMIT;
+2025-03-23 12:52:14.666 UTC [37] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 12:52:14.666 UTC [37] DETAIL:  Parameters: $1 = 'tweets', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 12:52:14.666 UTC [38] LOG:  statement: COMMIT;
+2025-03-23 12:52:14.666 UTC [36] LOG:  statement: COMMIT;
+2025-03-23 12:52:14.666 UTC [37] LOG:  statement: COMMIT;
+2025-03-23 12:52:14.689 UTC [39] LOG:  execute __asyncpg_stmt_8__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 12:52:14.689 UTC [39] DETAIL:  Parameters: $1 = '114'
+2025-03-23 12:52:14.689 UTC [41] LOG:  execute __asyncpg_stmt_8__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 12:52:14.689 UTC [41] DETAIL:  Parameters: $1 = '114'
+2025-03-23 12:52:14.689 UTC [39] LOG:  execute __asyncpg_stmt_9__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 12:52:14.689 UTC [39] DETAIL:  Parameters: $1 = '3802'
+2025-03-23 12:52:14.689 UTC [41] LOG:  execute __asyncpg_stmt_9__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 12:52:14.689 UTC [41] DETAIL:  Parameters: $1 = '3802'
+2025-03-23 12:52:14.691 UTC [42] LOG:  execute __asyncpg_stmt_8__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 12:52:14.691 UTC [42] DETAIL:  Parameters: $1 = '114'
+2025-03-23 12:52:14.691 UTC [42] LOG:  execute __asyncpg_stmt_9__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 12:52:14.691 UTC [42] DETAIL:  Parameters: $1 = '3802'
+2025-03-23 12:52:14.694 UTC [40] LOG:  execute __asyncpg_stmt_8__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 12:52:14.694 UTC [40] DETAIL:  Parameters: $1 = '114'
+2025-03-23 12:52:14.694 UTC [40] LOG:  execute __asyncpg_stmt_9__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 12:52:14.694 UTC [40] DETAIL:  Parameters: $1 = '3802'
+2025-03-23 12:52:14.695 UTC [41] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:14.695 UTC [39] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:14.698 UTC [42] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:14.704 UTC [42] LOG:  execute __asyncpg_stmt_a__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id
+2025-03-23 12:52:14.704 UTC [39] LOG:  execute __asyncpg_stmt_a__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id
+2025-03-23 12:52:14.704 UTC [41] LOG:  execute __asyncpg_stmt_a__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id
+2025-03-23 12:52:14.704 UTC [40] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:14.705 UTC [41] LOG:  statement: COMMIT;
+2025-03-23 12:52:14.706 UTC [42] LOG:  statement: COMMIT;
+2025-03-23 12:52:14.706 UTC [39] LOG:  statement: COMMIT;
+2025-03-23 12:52:14.708 UTC [40] LOG:  execute __asyncpg_stmt_a__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id
+2025-03-23 12:52:14.709 UTC [40] LOG:  statement: COMMIT;
+2025-03-23 12:52:14.709 UTC [41] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:14.709 UTC [39] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:14.711 UTC [42] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:14.713 UTC [40] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:14.746 UTC [39] LOG:  execute __asyncpg_stmt_b__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id
+2025-03-23 12:52:14.746 UTC [40] LOG:  execute __asyncpg_stmt_b__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id
+2025-03-23 12:52:14.747 UTC [41] LOG:  execute __asyncpg_stmt_b__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id
+2025-03-23 12:52:14.748 UTC [42] LOG:  execute __asyncpg_stmt_b__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id
+2025-03-23 12:52:15.036 UTC [42] LOG:  statement: COMMIT;
+2025-03-23 12:52:15.036 UTC [40] LOG:  statement: COMMIT;
+2025-03-23 12:52:15.037 UTC [41] LOG:  statement: COMMIT;
+2025-03-23 12:52:15.037 UTC [39] LOG:  statement: COMMIT;
+2025-03-23 12:52:15.039 UTC [42] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:15.039 UTC [40] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:15.039 UTC [41] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:15.039 UTC [39] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 12:52:15.039 UTC [40] LOG:  execute __asyncpg_stmt_c__: SELECT likes.id, likes.user_id, likes.tweet_id, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar 
+	FROM likes LEFT OUTER JOIN users AS users_1 ON users_1.id = likes.user_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id
+2025-03-23 12:52:15.039 UTC [41] LOG:  execute __asyncpg_stmt_c__: SELECT likes.id, likes.user_id, likes.tweet_id, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar 
+	FROM likes LEFT OUTER JOIN users AS users_1 ON users_1.id = likes.user_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id
+2025-03-23 12:52:15.039 UTC [39] LOG:  execute __asyncpg_stmt_c__: SELECT likes.id, likes.user_id, likes.tweet_id, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar 
+	FROM likes LEFT OUTER JOIN users AS users_1 ON users_1.id = likes.user_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id
+2025-03-23 12:52:15.039 UTC [42] LOG:  execute __asyncpg_stmt_c__: SELECT likes.id, likes.user_id, likes.tweet_id, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar 
+	FROM likes LEFT OUTER JOIN users AS users_1 ON users_1.id = likes.user_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id
+2025-03-23 12:52:15.040 UTC [40] LOG:  statement: COMMIT;
+2025-03-23 12:52:15.040 UTC [41] LOG:  statement: COMMIT;
+2025-03-23 12:52:15.040 UTC [39] LOG:  statement: COMMIT;
+2025-03-23 12:52:15.040 UTC [42] LOG:  statement: COMMIT;
+2025-03-23 12:53:22.645 UTC [1] LOG:  received fast shutdown request
+2025-03-23 12:53:22.647 UTC [1] LOG:  aborting any active transactions
+2025-03-23 12:53:22.649 UTC [1] LOG:  background worker "logical replication launcher" (PID 34) exited with exit code 1
+2025-03-23 12:53:22.650 UTC [29] LOG:  shutting down
+2025-03-23 12:53:22.651 UTC [29] LOG:  checkpoint starting: shutdown immediate
+2025-03-23 12:53:22.658 UTC [29] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.001 s, total=0.008 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1B357F8, redo lsn=0/1B357F8
+2025-03-23 12:53:22.661 UTC [1] LOG:  database system is shut down
+2025-03-23 13:09:11.217 UTC [1] LOG:  starting PostgreSQL 17.4 (Debian 17.4-1.pgdg120+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+2025-03-23 13:09:11.217 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2025-03-23 13:09:11.217 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2025-03-23 13:09:11.218 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2025-03-23 13:09:11.223 UTC [31] LOG:  database system was shut down at 2025-03-23 12:53:22 UTC
+2025-03-23 13:09:11.229 UTC [1] LOG:  database system is ready to accept connections
+2025-03-23 13:10:09.860 UTC [37] LOG:  execute __asyncpg_stmt_1__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 13:10:09.860 UTC [37] DETAIL:  Parameters: $1 = '114'
+2025-03-23 13:10:09.860 UTC [38] LOG:  execute __asyncpg_stmt_1__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 13:10:09.860 UTC [38] DETAIL:  Parameters: $1 = '114'
+2025-03-23 13:10:09.860 UTC [36] LOG:  execute __asyncpg_stmt_1__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 13:10:09.860 UTC [36] DETAIL:  Parameters: $1 = '114'
+2025-03-23 13:10:09.861 UTC [38] LOG:  execute __asyncpg_stmt_2__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 13:10:09.861 UTC [38] DETAIL:  Parameters: $1 = '3802'
+2025-03-23 13:10:09.861 UTC [36] LOG:  execute __asyncpg_stmt_2__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 13:10:09.861 UTC [36] DETAIL:  Parameters: $1 = '3802'
+2025-03-23 13:10:09.861 UTC [37] LOG:  execute __asyncpg_stmt_2__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 13:10:09.861 UTC [37] DETAIL:  Parameters: $1 = '3802'
+2025-03-23 13:10:09.861 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:09.861 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:09.861 UTC [38] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:09.867 UTC [37] LOG:  execute __asyncpg_stmt_3__: select pg_catalog.version()
+2025-03-23 13:10:09.867 UTC [38] LOG:  execute __asyncpg_stmt_3__: select pg_catalog.version()
+2025-03-23 13:10:09.867 UTC [36] LOG:  execute __asyncpg_stmt_3__: select pg_catalog.version()
+2025-03-23 13:10:09.869 UTC [36] LOG:  execute __asyncpg_stmt_4__: select current_schema()
+2025-03-23 13:10:09.869 UTC [38] LOG:  execute __asyncpg_stmt_4__: select current_schema()
+2025-03-23 13:10:09.869 UTC [37] LOG:  execute __asyncpg_stmt_4__: select current_schema()
+2025-03-23 13:10:09.869 UTC [37] LOG:  execute __asyncpg_stmt_5__: show transaction isolation level
+2025-03-23 13:10:09.870 UTC [38] LOG:  execute __asyncpg_stmt_5__: show transaction isolation level
+2025-03-23 13:10:09.870 UTC [36] LOG:  execute __asyncpg_stmt_5__: show transaction isolation level
+2025-03-23 13:10:09.870 UTC [37] LOG:  execute __asyncpg_stmt_6__: show standard_conforming_strings
+2025-03-23 13:10:09.870 UTC [36] LOG:  execute __asyncpg_stmt_6__: show standard_conforming_strings
+2025-03-23 13:10:09.870 UTC [38] LOG:  execute __asyncpg_stmt_6__: show standard_conforming_strings
+2025-03-23 13:10:09.870 UTC [37] LOG:  statement: ROLLBACK;
+2025-03-23 13:10:09.870 UTC [38] LOG:  statement: ROLLBACK;
+2025-03-23 13:10:09.870 UTC [36] LOG:  statement: ROLLBACK;
+2025-03-23 13:10:09.873 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:09.873 UTC [38] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:09.873 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:09.878 UTC [38] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.878 UTC [38] DETAIL:  Parameters: $1 = 'follows', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.878 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.878 UTC [36] DETAIL:  Parameters: $1 = 'follows', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.878 UTC [37] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.878 UTC [37] DETAIL:  Parameters: $1 = 'follows', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.879 UTC [37] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.879 UTC [37] DETAIL:  Parameters: $1 = 'users', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.879 UTC [38] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.879 UTC [38] DETAIL:  Parameters: $1 = 'users', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.879 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.879 UTC [36] DETAIL:  Parameters: $1 = 'users', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.879 UTC [37] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.879 UTC [37] DETAIL:  Parameters: $1 = 'medias', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.879 UTC [38] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.879 UTC [38] DETAIL:  Parameters: $1 = 'medias', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.879 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.879 UTC [36] DETAIL:  Parameters: $1 = 'medias', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.879 UTC [37] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.879 UTC [37] DETAIL:  Parameters: $1 = 'likes', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.879 UTC [38] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.879 UTC [38] DETAIL:  Parameters: $1 = 'likes', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.879 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.879 UTC [36] DETAIL:  Parameters: $1 = 'likes', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.880 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.880 UTC [36] DETAIL:  Parameters: $1 = 'tweets', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.880 UTC [38] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.880 UTC [38] DETAIL:  Parameters: $1 = 'tweets', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.880 UTC [36] LOG:  statement: COMMIT;
+2025-03-23 13:10:09.880 UTC [37] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.880 UTC [37] DETAIL:  Parameters: $1 = 'tweets', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.880 UTC [38] LOG:  statement: COMMIT;
+2025-03-23 13:10:09.880 UTC [37] LOG:  statement: COMMIT;
+2025-03-23 13:10:09.894 UTC [39] LOG:  execute __asyncpg_stmt_1__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 13:10:09.894 UTC [39] DETAIL:  Parameters: $1 = '114'
+2025-03-23 13:10:09.894 UTC [39] LOG:  execute __asyncpg_stmt_2__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 13:10:09.894 UTC [39] DETAIL:  Parameters: $1 = '3802'
+2025-03-23 13:10:09.895 UTC [39] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:09.895 UTC [39] LOG:  execute __asyncpg_stmt_3__: select pg_catalog.version()
+2025-03-23 13:10:09.896 UTC [39] LOG:  execute __asyncpg_stmt_4__: select current_schema()
+2025-03-23 13:10:09.897 UTC [39] LOG:  execute __asyncpg_stmt_5__: show transaction isolation level
+2025-03-23 13:10:09.897 UTC [39] LOG:  execute __asyncpg_stmt_6__: show standard_conforming_strings
+2025-03-23 13:10:09.897 UTC [39] LOG:  statement: ROLLBACK;
+2025-03-23 13:10:09.900 UTC [39] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:09.901 UTC [40] LOG:  execute __asyncpg_stmt_8__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 13:10:09.901 UTC [40] DETAIL:  Parameters: $1 = '114'
+2025-03-23 13:10:09.901 UTC [41] LOG:  execute __asyncpg_stmt_8__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 13:10:09.901 UTC [41] DETAIL:  Parameters: $1 = '114'
+2025-03-23 13:10:09.901 UTC [40] LOG:  execute __asyncpg_stmt_9__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 13:10:09.901 UTC [40] DETAIL:  Parameters: $1 = '3802'
+2025-03-23 13:10:09.902 UTC [41] LOG:  execute __asyncpg_stmt_9__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 13:10:09.902 UTC [41] DETAIL:  Parameters: $1 = '3802'
+2025-03-23 13:10:09.902 UTC [39] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.902 UTC [39] DETAIL:  Parameters: $1 = 'follows', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.902 UTC [39] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.902 UTC [39] DETAIL:  Parameters: $1 = 'users', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.903 UTC [42] LOG:  execute __asyncpg_stmt_8__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 13:10:09.903 UTC [42] DETAIL:  Parameters: $1 = '114'
+2025-03-23 13:10:09.903 UTC [39] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.903 UTC [39] DETAIL:  Parameters: $1 = 'medias', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.903 UTC [42] LOG:  execute __asyncpg_stmt_9__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 13:10:09.903 UTC [42] DETAIL:  Parameters: $1 = '3802'
+2025-03-23 13:10:09.903 UTC [39] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.903 UTC [39] DETAIL:  Parameters: $1 = 'likes', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.905 UTC [39] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-23 13:10:09.905 UTC [39] DETAIL:  Parameters: $1 = 'tweets', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-23 13:10:09.906 UTC [39] LOG:  statement: COMMIT;
+2025-03-23 13:10:09.929 UTC [41] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:09.933 UTC [40] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:09.933 UTC [42] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:09.939 UTC [42] LOG:  execute __asyncpg_stmt_a__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id
+2025-03-23 13:10:09.939 UTC [41] LOG:  execute __asyncpg_stmt_a__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id
+2025-03-23 13:10:09.939 UTC [40] LOG:  execute __asyncpg_stmt_a__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id
+2025-03-23 13:10:09.940 UTC [41] LOG:  statement: COMMIT;
+2025-03-23 13:10:09.940 UTC [40] LOG:  statement: COMMIT;
+2025-03-23 13:10:09.940 UTC [42] LOG:  statement: COMMIT;
+2025-03-23 13:10:09.943 UTC [41] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:09.943 UTC [40] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:09.943 UTC [42] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:09.950 UTC [43] LOG:  execute __asyncpg_stmt_8__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 13:10:09.950 UTC [43] DETAIL:  Parameters: $1 = '114'
+2025-03-23 13:10:09.951 UTC [43] LOG:  execute __asyncpg_stmt_9__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-23 13:10:09.951 UTC [43] DETAIL:  Parameters: $1 = '3802'
+2025-03-23 13:10:09.957 UTC [43] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:09.959 UTC [43] LOG:  execute __asyncpg_stmt_a__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id
+2025-03-23 13:10:09.960 UTC [43] LOG:  statement: COMMIT;
+2025-03-23 13:10:09.963 UTC [43] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:10.075 UTC [43] LOG:  execute __asyncpg_stmt_b__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id
+2025-03-23 13:10:10.075 UTC [42] LOG:  execute __asyncpg_stmt_b__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id
+2025-03-23 13:10:10.075 UTC [41] LOG:  execute __asyncpg_stmt_b__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id
+2025-03-23 13:10:10.075 UTC [40] LOG:  execute __asyncpg_stmt_b__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id
+2025-03-23 13:10:10.385 UTC [42] LOG:  statement: COMMIT;
+2025-03-23 13:10:10.385 UTC [41] LOG:  statement: COMMIT;
+2025-03-23 13:10:10.385 UTC [40] LOG:  statement: COMMIT;
+2025-03-23 13:10:10.385 UTC [43] LOG:  statement: COMMIT;
+2025-03-23 13:10:10.386 UTC [43] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:10.386 UTC [42] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:10.387 UTC [40] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:10.387 UTC [41] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-23 13:10:10.387 UTC [43] LOG:  execute __asyncpg_stmt_c__: SELECT likes.id, likes.user_id, likes.tweet_id, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar 
+	FROM likes LEFT OUTER JOIN users AS users_1 ON users_1.id = likes.user_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id
+2025-03-23 13:10:10.387 UTC [40] LOG:  execute __asyncpg_stmt_c__: SELECT likes.id, likes.user_id, likes.tweet_id, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar 
+	FROM likes LEFT OUTER JOIN users AS users_1 ON users_1.id = likes.user_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id
+2025-03-23 13:10:10.387 UTC [42] LOG:  execute __asyncpg_stmt_c__: SELECT likes.id, likes.user_id, likes.tweet_id, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar 
+	FROM likes LEFT OUTER JOIN users AS users_1 ON users_1.id = likes.user_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id
+2025-03-23 13:10:10.387 UTC [41] LOG:  execute __asyncpg_stmt_c__: SELECT likes.id, likes.user_id, likes.tweet_id, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar 
+	FROM likes LEFT OUTER JOIN users AS users_1 ON users_1.id = likes.user_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id
+2025-03-23 13:10:10.388 UTC [40] LOG:  statement: COMMIT;
+2025-03-23 13:10:10.388 UTC [43] LOG:  statement: COMMIT;
+2025-03-23 13:10:10.388 UTC [41] LOG:  statement: COMMIT;
+2025-03-23 13:10:10.388 UTC [42] LOG:  statement: COMMIT;
