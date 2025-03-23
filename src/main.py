@@ -1,5 +1,6 @@
 import os
 import random
+import time
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, UploadFile
@@ -16,6 +17,7 @@ def create_app(engine, session):
     async def lifespan(app: FastAPI):
         async with engine.begin() as conn:
             await conn.run_sync(Base.metadata.create_all)
+        async with engine.begin():
             await load_demo_db(db_session=session)
         yield
         await session.close()
@@ -144,6 +146,12 @@ def create_app(engine, session):
 
     @app.get("/api/tweets")
     async def tweets(request: Request):
+        if not request.headers.get("Api-key"):
+            return {
+                "result": False,
+                "error_type": "ApiKeyError",
+                "error_message": "There's not Api-key in request",
+            }
         client = int(request.headers.get("Api-key"))
         async with session.begin():
             follows = await session.execute(
@@ -156,7 +164,6 @@ def create_app(engine, session):
                 .order_by(desc(Tweet.count_likes))
             )
             tweet_list = tweets.unique().scalars().all()
-            print("TWEET LIST:", [tweet for tweet in tweet_list])
         return {
             "result": True,
             "tweets": [
