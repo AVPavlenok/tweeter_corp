@@ -1,15 +1,16 @@
-FROM python:3.12-slim
+FROM python:3.11
 
-RUN mkdir /app
+RUN apt-get update && apt-get install -y python3-dev supervisor nginx \
+    && rm -rf /var/lib/apt/lists/*
 
-WORKDIR /app
+COPY requirements.txt /app/
+RUN pip install -r /app/requirements.txt
 
-COPY requirements.txt .
+COPY src/ /app/src/
+COPY static/ /app/static/
+COPY nginx.conf /etc/nginx/nginx.conf
+COPY supervisord.ini /etc/supervisor/conf.d/supervisord.ini
 
-RUN pip install -r requirements.txt
+WORKDIR app/
 
-COPY . .
-
-#WORKDIR src
-
-CMD ["gunicorn", "src.main:app", "--worker-class", "uvicorn.workers.UvicornWorker", "--bind=0.0.0.0:8000"]
+CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.ini"]

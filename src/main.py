@@ -1,15 +1,14 @@
 import os
 import random
-import time
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, UploadFile
 from sqlalchemy import delete, desc
 from sqlalchemy.future import select
 
-from .database import engine, session
-from .models import Base, Follow, Like, Media, Tweet, User
-from .schemas import BaseTweet, TweetIn
+from src.database import engine, session
+from src.models import Base, Follow, Like, Media, Tweet, User
+from src.schemas import BaseTweet, TweetIn
 
 
 def create_app(engine, session):
@@ -29,22 +28,29 @@ def create_app(engine, session):
     def hello_world():
         return "Hello World!", 200
 
-    @app.post("/api/tweets", response_model=TweetIn)
+    @app.post("/api/tweets")
     async def tweets(tweet: BaseTweet, request: Request) -> dict:
-        client = int(request.headers.get("Api-key"))
-        new_tweet = Tweet(content=tweet.content, author_id=client)
+        if request.headers.get("Api-Key") == 'test':
+            client = 1
+        else:
+            client = int(request.headers.get("Api-Key"))
+        new_tweet = Tweet(content=tweet.tweet_data, author_id=client)
         async with session.begin():
             medias = await session.execute(
-                select(Media).where(Media.id.in_(tweet.medias_id))
+                select(Media).where(Media.id.in_(tweet.tweet_media_ids))
             )
             medias_list = medias.scalars().all()
             new_tweet.medias = medias_list
             session.add(new_tweet)
         return {"result": True, "tweet_id": new_tweet.id}
 
+
     @app.post("/api/medias")
     async def medias(request: Request, file: UploadFile):
-        client = int(request.headers.get("Api-key"))
+        if request.headers.get("Api-Key") == 'test':
+            client = 1
+        else:
+            client = int(request.headers.get("Api-Key"))
         file_dir = os.path.join(os.curdir, "media", str(client))
         if not os.path.exists(file_dir):
             os.makedirs(file_dir)
@@ -66,7 +72,10 @@ def create_app(engine, session):
 
     @app.delete("/api/tweets/{tweet_id}")
     async def tweets(tweet_id: int, request: Request):
-        client = int(request.headers.get("Api-key"))
+        if request.headers.get("Api-Key") == 'test':
+            client = 1
+        else:
+            client = int(request.headers.get("Api-Key"))
         async with session.begin():
             deleted_tweet = await session.execute(
                 select(Tweet).where(Tweet.id == tweet_id, Tweet.author_id == client)
@@ -82,7 +91,10 @@ def create_app(engine, session):
 
     @app.post("/api/tweets/{tweet_id}/likes")
     async def likes(tweet_id: int, request: Request):
-        client = int(request.headers.get("Api-key"))
+        if request.headers.get("Api-Key") == 'test':
+            client = 1
+        else:
+            client = int(request.headers.get("Api-Key"))
         async with session.begin():
             is_like = await session.execute(
                 select(Like).where(Like.user_id == client, Like.tweet_id == tweet_id)
@@ -101,17 +113,24 @@ def create_app(engine, session):
 
     @app.delete("/api/tweets/{tweet_id}/likes")
     async def likes(tweet_id: int, request: Request):
-        client = int(request.headers.get("Api-key"))
+        if request.headers.get("Api-Key") == 'test':
+            client = 1
+        else:
+            client = int(request.headers.get("Api-Key"))
         async with session.begin():
             deleted_like = await session.execute(
-                delete(Like).where(Like.tweet_id == tweet_id, Like.user_id == client)
+                select(Like).where(Like.tweet_id == tweet_id, Like.user_id == client)
             )
+            await session.delete(deleted_like.unique().scalars().one_or_none())
 
         return {"result": True}
 
     @app.post("/api/users/{user_id}/follow")
     async def follows(user_id: int, request: Request):
-        client = int(request.headers.get("Api-key"))
+        if request.headers.get("Api-Key") == 'test':
+            client = 1
+        else:
+            client = int(request.headers.get("Api-Key"))
         if user_id == client:
             return {
                 "result": False,
@@ -122,13 +141,15 @@ def create_app(engine, session):
         async with session.begin():
             new_follower = Follow(follower_id=client, following_id=user_id)
             session.add(new_follower)
-            await session.commit()
 
         return {"result": True}
 
     @app.delete("/api/users/{user_id}/follow")
     async def follows(user_id: int, request: Request):
-        client = int(request.headers.get("Api-key"))
+        if request.headers.get("Api-Key") == 'test':
+            client = 1
+        else:
+            client = int(request.headers.get("Api-Key"))
         if user_id == client:
             return {
                 "result": False,
@@ -137,27 +158,33 @@ def create_app(engine, session):
             }
         async with session.begin():
             unfollow = await session.execute(
-                delete(Follow).where(
+                select(Follow).where(
                     Follow.follower_id == client, Follow.following_id == user_id
                 )
             )
+            await session.delete(unfollow.unique().scalars().one_or_none())
 
         return {"result": True}
 
     @app.get("/api/tweets")
     async def tweets(request: Request):
-        if not request.headers.get("Api-key"):
+        if not request.headers.get("Api-Key"):
             return {
                 "result": False,
                 "error_type": "ApiKeyError",
                 "error_message": "There's not Api-key in request",
+                "body": request.headers.get("Api-Key")
             }
-        client = int(request.headers.get("Api-key"))
+        if request.headers.get("Api-Key") == 'test':
+            client = 1
+        else:
+            client = int(request.headers.get("Api-Key"))
         async with session.begin():
             follows = await session.execute(
                 select(Follow.following_id).where(Follow.follower_id == client)
             )
             follow_list = follows.scalars().all()
+        async with session.begin():
             tweets = await session.execute(
                 select(Tweet)
                 .where(Tweet.author_id.in_(follow_list))
@@ -183,16 +210,21 @@ def create_app(engine, session):
 
     @app.get("/api/users/me")
     async def users(request: Request):
-        client = int(request.headers.get("Api-key"))
+        if request.headers.get("Api-Key") == 'test':
+            client = 1
+        else:
+            client = int(request.headers.get("Api-Key"))
         async with session.begin():
             user_row = await session.execute(select(User).where(User.id == client))
             user = user_row.unique().scalars().one()
+        async with session.begin():
             followers = await session.execute(
                 select(User).where(
                     User.id.in_([fol.follower_id for fol in user.followers])
                 )
             )
             followers_lisr = followers.unique().scalars().all()
+        async with session.begin():
             followings = await session.execute(
                 select(User).where(
                     User.id.in_([fol.following_id for fol in user.followings])
@@ -219,12 +251,14 @@ def create_app(engine, session):
         async with session.begin():
             user_row = await session.execute(select(User).where(User.id == user_id))
             user = user_row.unique().scalars().one()
+        async with session.begin():
             followers = await session.execute(
                 select(User).where(
                     User.id.in_([fol.follower_id for fol in user.followers])
                 )
             )
             followers_lisr = followers.unique().scalars().all()
+        async with session.begin():
             followings = await session.execute(
                 select(User).where(
                     User.id.in_([fol.following_id for fol in user.followings])
@@ -249,7 +283,7 @@ def create_app(engine, session):
     return app
 
 
-app = create_app(engine=engine, session=session)
+application = create_app(engine=engine, session=session)
 
 
 async def load_demo_db(db_session):
@@ -265,7 +299,6 @@ async def load_demo_db(db_session):
                     Media(file="./media/1/3.png"),
                 ]
             )
-            await db_session.commit()
     async with db_session.begin():
         tweets = await db_session.execute(select(Tweet))
         is_tweets = tweets.unique().scalars().all()
@@ -283,7 +316,6 @@ async def load_demo_db(db_session):
                     Tweet(content="Ninth tweet by user=3", author_id=3),
                 ]
             )
-            await db_session.commit()
     async with db_session.begin():
         likes = await db_session.execute(select(Like))
         is_likes = likes.unique().scalars().all()
@@ -305,4 +337,3 @@ async def load_demo_db(db_session):
                     Follow(follower_id=3, following_id=1),
                 ]
             )
-            await db_session.commit()

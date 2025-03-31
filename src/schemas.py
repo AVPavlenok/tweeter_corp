@@ -6,8 +6,8 @@ class BaseUser(BaseModel):
 
 
 class BaseTweet(BaseModel):
-    content: str
-    medias_id: list[int | None]
+    tweet_data: str
+    tweet_media_ids: list[int | None]
 
 
 class TweetIn(BaseModel):
