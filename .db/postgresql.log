@@ -22246,3 +22246,541 @@
 2025-03-31 10:39:16.367 UTC [36] LOG:  statement: COMMIT;
 2025-03-31 10:40:10.844 UTC [29] LOG:  checkpoint starting: time
 2025-03-31 10:40:11.282 UTC [29] LOG:  checkpoint complete: wrote 5 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.424 s, sync=0.004 s, total=0.439 s; sync files=5, longest=0.002 s, average=0.001 s; distance=2 kB, estimate=2 kB; lsn=0/1B3F798, redo lsn=0/1B3F740
+2025-03-31 10:44:13.085 UTC [35] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:44:13.087 UTC [35] LOG:  execute __asyncpg_stmt_1a__: INSERT INTO medias (file, tweet_id) VALUES ($1::VARCHAR, $2::INTEGER) RETURNING medias.id
+2025-03-31 10:44:13.087 UTC [35] DETAIL:  Parameters: $1 = './media/1/3.png', $2 = NULL
+2025-03-31 10:44:13.090 UTC [35] LOG:  statement: COMMIT;
+2025-03-31 10:44:13.100 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:44:13.101 UTC [36] LOG:  execute __asyncpg_stmt_1b__: SELECT medias.id, medias.file, medias.tweet_id 
+	FROM medias 
+	WHERE medias.id IN ($1::INTEGER)
+2025-03-31 10:44:13.101 UTC [36] DETAIL:  Parameters: $1 = '3'
+2025-03-31 10:44:13.104 UTC [36] LOG:  execute __asyncpg_stmt_16__: INSERT INTO tweets (content, author_id, time_posted) VALUES ($1::VARCHAR, $2::INTEGER, $3::TIMESTAMP WITHOUT TIME ZONE) RETURNING tweets.id
+2025-03-31 10:44:13.104 UTC [36] DETAIL:  Parameters: $1 = 'New tweet ))', $2 = '1', $3 = '2025-03-31 10:30:11.63771'
+2025-03-31 10:44:13.106 UTC [36] LOG:  execute __asyncpg_stmt_1c__: UPDATE medias SET tweet_id=$1::INTEGER WHERE medias.id = $2::INTEGER
+2025-03-31 10:44:13.106 UTC [36] DETAIL:  Parameters: $1 = '15', $2 = '3'
+2025-03-31 10:44:13.108 UTC [36] LOG:  statement: COMMIT;
+2025-03-31 10:44:13.121 UTC [35] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:44:13.121 UTC [35] LOG:  execute __asyncpg_stmt_17__: SELECT follows.following_id 
+	FROM follows 
+	WHERE follows.follower_id = $1::INTEGER
+2025-03-31 10:44:13.121 UTC [35] DETAIL:  Parameters: $1 = '1'
+2025-03-31 10:44:13.123 UTC [35] LOG:  statement: COMMIT;
+2025-03-31 10:44:13.126 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:44:13.128 UTC [36] LOG:  execute __asyncpg_stmt_18__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id 
+	WHERE tweets.author_id IN ($1::INTEGER) ORDER BY (SELECT count(likes.id) AS count_1 
+	FROM likes 
+	WHERE likes.tweet_id = tweets.id) DESC
+2025-03-31 10:44:13.128 UTC [36] DETAIL:  Parameters: $1 = '2'
+2025-03-31 10:44:13.131 UTC [36] LOG:  statement: COMMIT;
+2025-03-31 10:44:38.885 UTC [53] LOG:  execute <unnamed>: SET extra_float_digits = 3
+2025-03-31 10:44:38.885 UTC [53] LOG:  execute <unnamed>: SET application_name = ''
+2025-03-31 10:44:38.887 UTC [53] LOG:  execute <unnamed>: select version()
+2025-03-31 10:44:38.889 UTC [53] LOG:  execute <unnamed>: SET application_name = 'PyCharm 2022.2.3'
+2025-03-31 10:44:38.906 UTC [53] LOG:  execute <unnamed>: select current_database() as a, current_schemas(false) as b
+2025-03-31 10:44:38.914 UTC [53] LOG:  execute <unnamed>: SELECT t.*
+	FROM public.medias t
+	LIMIT 501
+2025-03-31 10:44:38.924 UTC [53] LOG:  execute <unnamed>: SELECT c.oid, a.attnum, a.attname, c.relname, n.nspname, a.attnotnull OR (t.typtype = 'd' AND t.typnotnull), a.attidentity != '' OR pg_catalog.pg_get_expr(d.adbin, d.adrelid) LIKE '%nextval(%' FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON (c.relnamespace = n.oid) JOIN pg_catalog.pg_attribute a ON (c.oid = a.attrelid) JOIN pg_catalog.pg_type t ON (a.atttypid = t.oid) LEFT JOIN pg_catalog.pg_attrdef d ON (d.adrelid = a.attrelid AND d.adnum = a.attnum) JOIN (SELECT 16927 AS oid , 1 AS attnum UNION ALL SELECT 16927, 2 UNION ALL SELECT 16927, 3) vals ON (c.oid = vals.oid AND a.attnum = vals.attnum) 
+2025-03-31 10:44:38.939 UTC [53] LOG:  execute <unnamed>: SHOW TRANSACTION ISOLATION LEVEL
+2025-03-31 10:44:43.165 UTC [54] LOG:  execute <unnamed>: SET extra_float_digits = 3
+2025-03-31 10:44:43.165 UTC [54] LOG:  execute <unnamed>: SET application_name = ''
+2025-03-31 10:44:43.166 UTC [54] LOG:  execute <unnamed>: select version()
+2025-03-31 10:44:43.168 UTC [54] LOG:  execute <unnamed>: SET application_name = 'PyCharm 2022.2.3'
+2025-03-31 10:44:43.179 UTC [54] LOG:  execute <unnamed>: select current_database() as a, current_schemas(false) as b
+2025-03-31 10:44:43.187 UTC [54] LOG:  execute <unnamed>: SELECT t.*
+	FROM public.tweets t
+	LIMIT 501
+2025-03-31 10:44:43.197 UTC [54] LOG:  execute <unnamed>: SELECT c.oid, a.attnum, a.attname, c.relname, n.nspname, a.attnotnull OR (t.typtype = 'd' AND t.typnotnull), a.attidentity != '' OR pg_catalog.pg_get_expr(d.adbin, d.adrelid) LIKE '%nextval(%' FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON (c.relnamespace = n.oid) JOIN pg_catalog.pg_attribute a ON (c.oid = a.attrelid) JOIN pg_catalog.pg_type t ON (a.atttypid = t.oid) LEFT JOIN pg_catalog.pg_attrdef d ON (d.adrelid = a.attrelid AND d.adnum = a.attnum) JOIN (SELECT 16913 AS oid , 1 AS attnum UNION ALL SELECT 16913, 2 UNION ALL SELECT 16913, 3 UNION ALL SELECT 16913, 4) vals ON (c.oid = vals.oid AND a.attnum = vals.attnum) 
+2025-03-31 10:44:43.217 UTC [54] LOG:  execute <unnamed>: SHOW TRANSACTION ISOLATION LEVEL
+2025-03-31 10:45:10.301 UTC [29] LOG:  checkpoint starting: time
+2025-03-31 10:45:11.059 UTC [29] LOG:  checkpoint complete: wrote 8 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.744 s, sync=0.004 s, total=0.760 s; sync files=8, longest=0.002 s, average=0.001 s; distance=2 kB, estimate=2 kB; lsn=0/1B402F8, redo lsn=0/1B402A0
+2025-03-31 10:46:51.397 UTC [1] LOG:  received fast shutdown request
+2025-03-31 10:46:51.398 UTC [1] LOG:  aborting any active transactions
+2025-03-31 10:46:51.400 UTC [1] LOG:  background worker "logical replication launcher" (PID 34) exited with exit code 1
+2025-03-31 10:46:51.401 UTC [29] LOG:  shutting down
+2025-03-31 10:46:51.402 UTC [29] LOG:  checkpoint starting: shutdown immediate
+2025-03-31 10:46:51.406 UTC [29] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.006 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=2 kB; lsn=0/1B403A8, redo lsn=0/1B403A8
+2025-03-31 10:46:51.409 UTC [1] LOG:  database system is shut down
+2025-03-31 10:47:10.171 UTC [1] LOG:  starting PostgreSQL 17.4 (Debian 17.4-1.pgdg120+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+2025-03-31 10:47:10.171 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2025-03-31 10:47:10.172 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2025-03-31 10:47:10.173 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2025-03-31 10:47:10.176 UTC [32] LOG:  database system was shut down at 2025-03-31 10:46:51 UTC
+2025-03-31 10:47:10.181 UTC [1] LOG:  database system is ready to accept connections
+2025-03-31 10:47:11.610 UTC [36] LOG:  execute __asyncpg_stmt_1__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-31 10:47:11.610 UTC [36] DETAIL:  Parameters: $1 = '114'
+2025-03-31 10:47:11.610 UTC [36] LOG:  execute __asyncpg_stmt_2__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-31 10:47:11.610 UTC [36] DETAIL:  Parameters: $1 = '3802'
+2025-03-31 10:47:11.611 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:47:11.611 UTC [36] LOG:  execute __asyncpg_stmt_3__: select pg_catalog.version()
+2025-03-31 10:47:11.612 UTC [36] LOG:  execute __asyncpg_stmt_4__: select current_schema()
+2025-03-31 10:47:11.612 UTC [36] LOG:  execute __asyncpg_stmt_5__: show transaction isolation level
+2025-03-31 10:47:11.613 UTC [36] LOG:  execute __asyncpg_stmt_6__: show standard_conforming_strings
+2025-03-31 10:47:11.613 UTC [36] LOG:  statement: ROLLBACK;
+2025-03-31 10:47:11.615 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:47:11.618 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-31 10:47:11.618 UTC [36] DETAIL:  Parameters: $1 = 'follows', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-31 10:47:11.618 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-31 10:47:11.618 UTC [36] DETAIL:  Parameters: $1 = 'users', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-31 10:47:11.619 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-31 10:47:11.619 UTC [36] DETAIL:  Parameters: $1 = 'medias', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-31 10:47:11.619 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-31 10:47:11.619 UTC [36] DETAIL:  Parameters: $1 = 'likes', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-31 10:47:11.619 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-03-31 10:47:11.619 UTC [36] DETAIL:  Parameters: $1 = 'tweets', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-03-31 10:47:11.620 UTC [36] LOG:  statement: COMMIT;
+2025-03-31 10:47:11.636 UTC [37] LOG:  execute __asyncpg_stmt_8__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-31 10:47:11.636 UTC [37] DETAIL:  Parameters: $1 = '114'
+2025-03-31 10:47:11.636 UTC [37] LOG:  execute __asyncpg_stmt_9__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-03-31 10:47:11.636 UTC [37] DETAIL:  Parameters: $1 = '3802'
+2025-03-31 10:47:11.641 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:47:11.644 UTC [37] LOG:  execute __asyncpg_stmt_a__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id
+2025-03-31 10:47:11.645 UTC [37] LOG:  statement: COMMIT;
+2025-03-31 10:47:11.648 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:47:11.676 UTC [37] LOG:  execute __asyncpg_stmt_b__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id
+2025-03-31 10:47:11.924 UTC [37] LOG:  statement: COMMIT;
+2025-03-31 10:47:11.926 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:47:11.926 UTC [37] LOG:  execute __asyncpg_stmt_c__: SELECT likes.id, likes.user_id, likes.tweet_id, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar 
+	FROM likes LEFT OUTER JOIN users AS users_1 ON users_1.id = likes.user_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id
+2025-03-31 10:47:11.927 UTC [37] LOG:  statement: COMMIT;
+2025-03-31 10:53:19.296 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:53:19.300 UTC [37] LOG:  execute __asyncpg_stmt_d__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id = $1::INTEGER
+2025-03-31 10:53:19.300 UTC [37] DETAIL:  Parameters: $1 = '2'
+2025-03-31 10:53:19.305 UTC [37] LOG:  statement: COMMIT;
+2025-03-31 10:53:19.307 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:53:19.313 UTC [36] LOG:  execute __asyncpg_stmt_e__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id IN ($1::INTEGER, $2::INTEGER)
+2025-03-31 10:53:19.313 UTC [36] DETAIL:  Parameters: $1 = '1', $2 = '3'
+2025-03-31 10:53:19.316 UTC [36] LOG:  statement: COMMIT;
+2025-03-31 10:53:19.317 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:53:19.318 UTC [37] LOG:  execute __asyncpg_stmt_f__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id IN ($1::INTEGER, $2::INTEGER)
+2025-03-31 10:53:19.318 UTC [37] DETAIL:  Parameters: $1 = '1', $2 = '3'
+2025-03-31 10:53:19.322 UTC [37] LOG:  statement: COMMIT;
+2025-03-31 10:53:19.331 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:53:19.333 UTC [36] LOG:  execute __asyncpg_stmt_10__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id = $1::INTEGER
+2025-03-31 10:53:19.333 UTC [36] DETAIL:  Parameters: $1 = '2'
+2025-03-31 10:53:19.333 UTC [36] LOG:  statement: COMMIT;
+2025-03-31 10:53:19.335 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:53:19.335 UTC [37] LOG:  execute __asyncpg_stmt_f__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id IN ($1::INTEGER, $2::INTEGER)
+2025-03-31 10:53:19.335 UTC [37] DETAIL:  Parameters: $1 = '1', $2 = '3'
+2025-03-31 10:53:19.336 UTC [37] LOG:  statement: COMMIT;
+2025-03-31 10:53:19.336 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:53:19.336 UTC [36] LOG:  execute __asyncpg_stmt_e__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id IN ($1::INTEGER, $2::INTEGER)
+2025-03-31 10:53:19.336 UTC [36] DETAIL:  Parameters: $1 = '1', $2 = '3'
+2025-03-31 10:53:19.337 UTC [36] LOG:  statement: COMMIT;
+2025-03-31 10:53:19.341 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:53:19.341 UTC [37] LOG:  execute __asyncpg_stmt_11__: SELECT follows.following_id 
+	FROM follows 
+	WHERE follows.follower_id = $1::INTEGER
+2025-03-31 10:53:19.341 UTC [37] DETAIL:  Parameters: $1 = '2'
+2025-03-31 10:53:19.342 UTC [37] LOG:  statement: COMMIT;
+2025-03-31 10:53:19.348 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:53:19.397 UTC [36] LOG:  execute __asyncpg_stmt_12__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id 
+	WHERE tweets.author_id IN ($1::INTEGER, $2::INTEGER) ORDER BY (SELECT count(likes.id) AS count_1 
+	FROM likes 
+	WHERE likes.tweet_id = tweets.id) DESC
+2025-03-31 10:53:19.397 UTC [36] DETAIL:  Parameters: $1 = '1', $2 = '3'
+2025-03-31 10:53:19.734 UTC [36] LOG:  statement: COMMIT;
+2025-03-31 10:53:34.544 UTC [40] LOG:  execute <unnamed>: SET extra_float_digits = 3
+2025-03-31 10:53:34.544 UTC [40] LOG:  execute <unnamed>: SET application_name = ''
+2025-03-31 10:53:34.547 UTC [40] LOG:  execute <unnamed>: select version()
+2025-03-31 10:53:34.553 UTC [40] LOG:  execute <unnamed>: SET application_name = 'PyCharm 2022.2.3'
+2025-03-31 10:53:34.580 UTC [40] LOG:  execute <unnamed>: select current_database() as a, current_schemas(false) as b
+2025-03-31 10:53:34.589 UTC [40] LOG:  execute <unnamed>: SELECT t.*
+	FROM public.tweets t
+	LIMIT 501
+2025-03-31 10:53:34.604 UTC [40] LOG:  execute <unnamed>: SELECT c.oid, a.attnum, a.attname, c.relname, n.nspname, a.attnotnull OR (t.typtype = 'd' AND t.typnotnull), a.attidentity != '' OR pg_catalog.pg_get_expr(d.adbin, d.adrelid) LIKE '%nextval(%' FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON (c.relnamespace = n.oid) JOIN pg_catalog.pg_attribute a ON (c.oid = a.attrelid) JOIN pg_catalog.pg_type t ON (a.atttypid = t.oid) LEFT JOIN pg_catalog.pg_attrdef d ON (d.adrelid = a.attrelid AND d.adnum = a.attnum) JOIN (SELECT 16913 AS oid , 1 AS attnum UNION ALL SELECT 16913, 2 UNION ALL SELECT 16913, 3 UNION ALL SELECT 16913, 4) vals ON (c.oid = vals.oid AND a.attnum = vals.attnum) 
+2025-03-31 10:53:34.626 UTC [40] LOG:  execute <unnamed>: SHOW TRANSACTION ISOLATION LEVEL
+2025-03-31 10:53:58.605 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:53:58.610 UTC [37] LOG:  execute __asyncpg_stmt_13__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id 
+	WHERE tweets.id = $1::INTEGER AND tweets.author_id = $2::INTEGER
+2025-03-31 10:53:58.610 UTC [37] DETAIL:  Parameters: $1 = '15', $2 = '2'
+2025-03-31 10:53:58.615 UTC [37] LOG:  statement: ROLLBACK;
+2025-03-31 10:54:21.890 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:54:21.896 UTC [36] LOG:  execute __asyncpg_stmt_14__: SELECT medias.id, medias.file, medias.tweet_id 
+	FROM medias 
+	WHERE medias.id IN (NULL) AND (1 != 1)
+2025-03-31 10:54:21.902 UTC [36] LOG:  execute __asyncpg_stmt_15__: INSERT INTO tweets (content, author_id, time_posted) VALUES ($1::VARCHAR, $2::INTEGER, $3::TIMESTAMP WITHOUT TIME ZONE) RETURNING tweets.id
+2025-03-31 10:54:21.902 UTC [36] DETAIL:  Parameters: $1 = 'Самый новый твит', $2 = '2', $3 = '2025-03-31 10:47:11.571553'
+2025-03-31 10:54:21.907 UTC [36] LOG:  statement: COMMIT;
+2025-03-31 10:54:21.922 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:54:21.923 UTC [37] LOG:  execute __asyncpg_stmt_11__: SELECT follows.following_id 
+	FROM follows 
+	WHERE follows.follower_id = $1::INTEGER
+2025-03-31 10:54:21.923 UTC [37] DETAIL:  Parameters: $1 = '2'
+2025-03-31 10:54:21.923 UTC [37] LOG:  statement: COMMIT;
+2025-03-31 10:54:21.925 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:54:21.936 UTC [36] LOG:  execute __asyncpg_stmt_12__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id 
+	WHERE tweets.author_id IN ($1::INTEGER, $2::INTEGER) ORDER BY (SELECT count(likes.id) AS count_1 
+	FROM likes 
+	WHERE likes.tweet_id = tweets.id) DESC
+2025-03-31 10:54:21.936 UTC [36] DETAIL:  Parameters: $1 = '1', $2 = '3'
+2025-03-31 10:54:22.237 UTC [36] LOG:  statement: COMMIT;
+2025-03-31 10:54:25.523 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:54:25.524 UTC [37] LOG:  execute __asyncpg_stmt_d__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id = $1::INTEGER
+2025-03-31 10:54:25.524 UTC [37] DETAIL:  Parameters: $1 = '1'
+2025-03-31 10:54:25.526 UTC [37] LOG:  statement: COMMIT;
+2025-03-31 10:54:25.527 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:54:25.528 UTC [36] LOG:  execute __asyncpg_stmt_e__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id IN ($1::INTEGER, $2::INTEGER)
+2025-03-31 10:54:25.528 UTC [36] DETAIL:  Parameters: $1 = '2', $2 = '3'
+2025-03-31 10:54:25.529 UTC [36] LOG:  statement: COMMIT;
+2025-03-31 10:54:25.530 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-03-31 10:54:25.531 UTC [37] LOG:  execute __asyncpg_stmt_16__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id IN ($1::INTEGER)
+2025-03-31 10:54:25.531 UTC [37] DETAIL:  Parameters: $1 = '2'
+2025-03-31 10:54:25.532 UTC [37] LOG:  statement: COMMIT;
+2025-03-31 10:55:56.784 UTC [30] LOG:  checkpoint starting: time
+2025-03-31 10:55:57.226 UTC [30] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.425 s, sync=0.004 s, total=0.444 s; sync files=6, longest=0.002 s, average=0.001 s; distance=2 kB, estimate=2 kB; lsn=0/1B40C78, redo lsn=0/1B40C20
+2025-04-01 12:49:04.708 UTC [1] LOG:  starting PostgreSQL 17.4 (Debian 17.4-1.pgdg120+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+2025-04-01 12:49:04.708 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2025-04-01 12:49:04.708 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2025-04-01 12:49:04.709 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2025-04-01 12:49:04.713 UTC [32] LOG:  database system was interrupted; last known up at 2025-03-31 10:55:57 UTC
+2025-04-01 12:49:05.090 UTC [32] LOG:  database system was not properly shut down; automatic recovery in progress
+2025-04-01 12:49:05.095 UTC [32] LOG:  redo starts at 0/1B40C20
+2025-04-01 12:49:05.095 UTC [32] LOG:  invalid record length at 0/1B40D28: expected at least 24, got 0
+2025-04-01 12:49:05.095 UTC [32] LOG:  redo done at 0/1B40CF0 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2025-04-01 12:49:05.100 UTC [30] LOG:  checkpoint starting: end-of-recovery immediate wait
+2025-04-01 12:49:05.103 UTC [30] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.004 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1B40D28, redo lsn=0/1B40D28
+2025-04-01 12:49:05.106 UTC [1] LOG:  database system is ready to accept connections
+2025-04-01 12:49:06.132 UTC [36] LOG:  execute __asyncpg_stmt_1__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-04-01 12:49:06.132 UTC [36] DETAIL:  Parameters: $1 = '114'
+2025-04-01 12:49:06.133 UTC [36] LOG:  execute __asyncpg_stmt_2__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-04-01 12:49:06.133 UTC [36] DETAIL:  Parameters: $1 = '3802'
+2025-04-01 12:49:06.133 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:49:06.134 UTC [36] LOG:  execute __asyncpg_stmt_3__: select pg_catalog.version()
+2025-04-01 12:49:06.135 UTC [36] LOG:  execute __asyncpg_stmt_4__: select current_schema()
+2025-04-01 12:49:06.135 UTC [36] LOG:  execute __asyncpg_stmt_5__: show transaction isolation level
+2025-04-01 12:49:06.136 UTC [36] LOG:  execute __asyncpg_stmt_6__: show standard_conforming_strings
+2025-04-01 12:49:06.136 UTC [36] LOG:  statement: ROLLBACK;
+2025-04-01 12:49:06.138 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:49:06.142 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-04-01 12:49:06.142 UTC [36] DETAIL:  Parameters: $1 = 'follows', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-04-01 12:49:06.142 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-04-01 12:49:06.142 UTC [36] DETAIL:  Parameters: $1 = 'users', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-04-01 12:49:06.143 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-04-01 12:49:06.143 UTC [36] DETAIL:  Parameters: $1 = 'medias', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-04-01 12:49:06.143 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-04-01 12:49:06.143 UTC [36] DETAIL:  Parameters: $1 = 'likes', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-04-01 12:49:06.143 UTC [36] LOG:  execute __asyncpg_stmt_7__: SELECT pg_catalog.pg_class.relname 
+	FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+	WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-04-01 12:49:06.143 UTC [36] DETAIL:  Parameters: $1 = 'tweets', $2 = 'r', $3 = 'p', $4 = 'f', $5 = 'v', $6 = 'm', $7 = 'pg_catalog'
+2025-04-01 12:49:06.143 UTC [36] LOG:  statement: COMMIT;
+2025-04-01 12:49:06.158 UTC [37] LOG:  execute __asyncpg_stmt_8__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-04-01 12:49:06.158 UTC [37] DETAIL:  Parameters: $1 = '114'
+2025-04-01 12:49:06.159 UTC [37] LOG:  execute __asyncpg_stmt_9__: SELECT
+	    t.oid,
+	    t.typelem     AS elemtype,
+	    t.typtype     AS kind
+	FROM
+	    pg_catalog.pg_type AS t
+	WHERE
+	    t.oid = $1
+	
+2025-04-01 12:49:06.159 UTC [37] DETAIL:  Parameters: $1 = '3802'
+2025-04-01 12:49:06.164 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:49:06.167 UTC [37] LOG:  execute __asyncpg_stmt_a__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id
+2025-04-01 12:49:06.167 UTC [37] LOG:  statement: COMMIT;
+2025-04-01 12:49:06.170 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:49:06.198 UTC [37] LOG:  execute __asyncpg_stmt_b__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id
+2025-04-01 12:49:06.447 UTC [37] LOG:  statement: COMMIT;
+2025-04-01 12:49:06.448 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:49:06.449 UTC [37] LOG:  execute __asyncpg_stmt_c__: SELECT likes.id, likes.user_id, likes.tweet_id, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar 
+	FROM likes LEFT OUTER JOIN users AS users_1 ON users_1.id = likes.user_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id
+2025-04-01 12:49:06.449 UTC [37] LOG:  statement: COMMIT;
+2025-04-01 12:54:11.022 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:54:11.026 UTC [37] LOG:  execute __asyncpg_stmt_d__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id = $1::INTEGER
+2025-04-01 12:54:11.026 UTC [37] DETAIL:  Parameters: $1 = '2'
+2025-04-01 12:54:11.034 UTC [37] LOG:  statement: COMMIT;
+2025-04-01 12:54:11.042 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:54:11.056 UTC [36] LOG:  execute __asyncpg_stmt_e__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id IN ($1::INTEGER, $2::INTEGER)
+2025-04-01 12:54:11.056 UTC [36] DETAIL:  Parameters: $1 = '1', $2 = '3'
+2025-04-01 12:54:11.059 UTC [36] LOG:  statement: COMMIT;
+2025-04-01 12:54:11.060 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:54:11.061 UTC [37] LOG:  execute __asyncpg_stmt_f__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id IN ($1::INTEGER, $2::INTEGER)
+2025-04-01 12:54:11.061 UTC [37] DETAIL:  Parameters: $1 = '1', $2 = '3'
+2025-04-01 12:54:11.061 UTC [37] LOG:  statement: COMMIT;
+2025-04-01 12:54:11.079 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:54:11.084 UTC [36] LOG:  execute __asyncpg_stmt_10__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id = $1::INTEGER
+2025-04-01 12:54:11.084 UTC [36] DETAIL:  Parameters: $1 = '2'
+2025-04-01 12:54:11.086 UTC [36] LOG:  statement: COMMIT;
+2025-04-01 12:54:11.088 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:54:11.088 UTC [37] LOG:  execute __asyncpg_stmt_f__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id IN ($1::INTEGER, $2::INTEGER)
+2025-04-01 12:54:11.088 UTC [37] DETAIL:  Parameters: $1 = '1', $2 = '3'
+2025-04-01 12:54:11.089 UTC [37] LOG:  statement: COMMIT;
+2025-04-01 12:54:11.090 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:54:11.090 UTC [36] LOG:  execute __asyncpg_stmt_e__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id IN ($1::INTEGER, $2::INTEGER)
+2025-04-01 12:54:11.090 UTC [36] DETAIL:  Parameters: $1 = '1', $2 = '3'
+2025-04-01 12:54:11.091 UTC [36] LOG:  statement: COMMIT;
+2025-04-01 12:54:11.100 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:54:11.101 UTC [37] LOG:  execute __asyncpg_stmt_11__: SELECT follows.following_id 
+	FROM follows 
+	WHERE follows.follower_id = $1::INTEGER
+2025-04-01 12:54:11.101 UTC [37] DETAIL:  Parameters: $1 = '2'
+2025-04-01 12:54:11.101 UTC [37] LOG:  statement: COMMIT;
+2025-04-01 12:54:11.111 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:54:11.151 UTC [36] LOG:  execute __asyncpg_stmt_12__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id 
+	WHERE tweets.author_id IN ($1::INTEGER, $2::INTEGER) ORDER BY (SELECT count(likes.id) AS count_1 
+	FROM likes 
+	WHERE likes.tweet_id = tweets.id) DESC
+2025-04-01 12:54:11.151 UTC [36] DETAIL:  Parameters: $1 = '1', $2 = '3'
+2025-04-01 12:54:11.508 UTC [36] LOG:  statement: COMMIT;
+2025-04-01 12:56:09.362 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:56:09.364 UTC [37] LOG:  execute __asyncpg_stmt_13__: INSERT INTO medias (file, tweet_id) VALUES ($1::VARCHAR, $2::INTEGER) RETURNING medias.id
+2025-04-01 12:56:09.364 UTC [37] DETAIL:  Parameters: $1 = './media/2/test_file.png', $2 = NULL
+2025-04-01 12:56:09.368 UTC [37] LOG:  statement: COMMIT;
+2025-04-01 12:56:09.380 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:56:09.380 UTC [36] LOG:  execute __asyncpg_stmt_14__: SELECT medias.id, medias.file, medias.tweet_id 
+	FROM medias 
+	WHERE medias.id IN ($1::INTEGER)
+2025-04-01 12:56:09.380 UTC [36] DETAIL:  Parameters: $1 = '4'
+2025-04-01 12:56:09.382 UTC [36] LOG:  execute __asyncpg_stmt_15__: INSERT INTO tweets (content, author_id, time_posted) VALUES ($1::VARCHAR, $2::INTEGER, $3::TIMESTAMP WITHOUT TIME ZONE) RETURNING tweets.id
+2025-04-01 12:56:09.382 UTC [36] DETAIL:  Parameters: $1 = 'супер новый твит', $2 = '2', $3 = '2025-04-01 12:49:06.094603'
+2025-04-01 12:56:09.386 UTC [36] LOG:  execute __asyncpg_stmt_16__: UPDATE medias SET tweet_id=$1::INTEGER WHERE medias.id = $2::INTEGER
+2025-04-01 12:56:09.386 UTC [36] DETAIL:  Parameters: $1 = '17', $2 = '4'
+2025-04-01 12:56:09.387 UTC [36] LOG:  statement: COMMIT;
+2025-04-01 12:56:09.397 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:56:09.397 UTC [37] LOG:  execute __asyncpg_stmt_11__: SELECT follows.following_id 
+	FROM follows 
+	WHERE follows.follower_id = $1::INTEGER
+2025-04-01 12:56:09.397 UTC [37] DETAIL:  Parameters: $1 = '2'
+2025-04-01 12:56:09.397 UTC [37] LOG:  statement: COMMIT;
+2025-04-01 12:56:09.398 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:56:09.402 UTC [36] LOG:  execute __asyncpg_stmt_12__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id 
+	WHERE tweets.author_id IN ($1::INTEGER, $2::INTEGER) ORDER BY (SELECT count(likes.id) AS count_1 
+	FROM likes 
+	WHERE likes.tweet_id = tweets.id) DESC
+2025-04-01 12:56:09.402 UTC [36] DETAIL:  Parameters: $1 = '1', $2 = '3'
+2025-04-01 12:56:09.689 UTC [36] LOG:  statement: COMMIT;
+2025-04-01 12:56:15.508 UTC [45] LOG:  execute <unnamed>: SET extra_float_digits = 3
+2025-04-01 12:56:15.509 UTC [45] LOG:  execute <unnamed>: SET application_name = ''
+2025-04-01 12:56:15.525 UTC [45] LOG:  execute <unnamed>: select version()
+2025-04-01 12:56:15.536 UTC [45] LOG:  execute <unnamed>: SET application_name = 'PyCharm 2022.2.3'
+2025-04-01 12:56:15.570 UTC [45] LOG:  execute <unnamed>: select current_database() as a, current_schemas(false) as b
+2025-04-01 12:56:15.595 UTC [45] LOG:  execute <unnamed>: SELECT t.*
+	FROM public.medias t
+	LIMIT 501
+2025-04-01 12:56:15.612 UTC [45] LOG:  execute <unnamed>: SELECT c.oid, a.attnum, a.attname, c.relname, n.nspname, a.attnotnull OR (t.typtype = 'd' AND t.typnotnull), a.attidentity != '' OR pg_catalog.pg_get_expr(d.adbin, d.adrelid) LIKE '%nextval(%' FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON (c.relnamespace = n.oid) JOIN pg_catalog.pg_attribute a ON (c.oid = a.attrelid) JOIN pg_catalog.pg_type t ON (a.atttypid = t.oid) LEFT JOIN pg_catalog.pg_attrdef d ON (d.adrelid = a.attrelid AND d.adnum = a.attnum) JOIN (SELECT 16927 AS oid , 1 AS attnum UNION ALL SELECT 16927, 2 UNION ALL SELECT 16927, 3) vals ON (c.oid = vals.oid AND a.attnum = vals.attnum) 
+2025-04-01 12:56:15.633 UTC [45] LOG:  execute <unnamed>: SHOW TRANSACTION ISOLATION LEVEL
+2025-04-01 12:57:00.529 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:57:00.534 UTC [37] LOG:  execute __asyncpg_stmt_17__: SELECT medias.id, medias.file, medias.tweet_id 
+	FROM medias 
+	WHERE medias.id IN (NULL) AND (1 != 1)
+2025-04-01 12:57:00.543 UTC [37] LOG:  execute __asyncpg_stmt_18__: INSERT INTO tweets (content, author_id, time_posted) VALUES ($1::VARCHAR, $2::INTEGER, $3::TIMESTAMP WITHOUT TIME ZONE) RETURNING tweets.id
+2025-04-01 12:57:00.543 UTC [37] DETAIL:  Parameters: $1 = '67676767676', $2 = '2', $3 = '2025-04-01 12:49:06.094603'
+2025-04-01 12:57:00.550 UTC [37] LOG:  statement: COMMIT;
+2025-04-01 12:57:00.563 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:57:00.566 UTC [36] LOG:  execute __asyncpg_stmt_19__: SELECT follows.following_id 
+	FROM follows 
+	WHERE follows.follower_id = $1::INTEGER
+2025-04-01 12:57:00.566 UTC [36] DETAIL:  Parameters: $1 = '2'
+2025-04-01 12:57:00.567 UTC [36] LOG:  statement: COMMIT;
+2025-04-01 12:57:00.569 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:57:00.579 UTC [37] LOG:  execute __asyncpg_stmt_1a__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id 
+	WHERE tweets.author_id IN ($1::INTEGER, $2::INTEGER) ORDER BY (SELECT count(likes.id) AS count_1 
+	FROM likes 
+	WHERE likes.tweet_id = tweets.id) DESC
+2025-04-01 12:57:00.579 UTC [37] DETAIL:  Parameters: $1 = '1', $2 = '3'
+2025-04-01 12:57:00.868 UTC [37] LOG:  statement: COMMIT;
+2025-04-01 12:57:03.327 UTC [45] LOG:  execute <unnamed>: SHOW TRANSACTION ISOLATION LEVEL
+2025-04-01 12:57:03.343 UTC [45] LOG:  execute <unnamed>: select current_database() as a, current_schemas(false) as b
+2025-04-01 12:57:03.353 UTC [45] LOG:  execute <unnamed>: SELECT t.*
+	FROM public.medias t
+	LIMIT 501
+2025-04-01 12:57:03.367 UTC [45] LOG:  execute <unnamed>: SHOW TRANSACTION ISOLATION LEVEL
+2025-04-01 12:57:09.507 UTC [47] LOG:  execute <unnamed>: SET extra_float_digits = 3
+2025-04-01 12:57:09.508 UTC [47] LOG:  execute <unnamed>: SET application_name = ''
+2025-04-01 12:57:09.509 UTC [47] LOG:  execute <unnamed>: select version()
+2025-04-01 12:57:09.511 UTC [47] LOG:  execute <unnamed>: SET application_name = 'PyCharm 2022.2.3'
+2025-04-01 12:57:09.528 UTC [47] LOG:  execute <unnamed>: select current_database() as a, current_schemas(false) as b
+2025-04-01 12:57:09.537 UTC [47] LOG:  execute <unnamed>: SELECT t.*
+	FROM public.tweets t
+	LIMIT 501
+2025-04-01 12:57:09.550 UTC [47] LOG:  execute <unnamed>: SELECT c.oid, a.attnum, a.attname, c.relname, n.nspname, a.attnotnull OR (t.typtype = 'd' AND t.typnotnull), a.attidentity != '' OR pg_catalog.pg_get_expr(d.adbin, d.adrelid) LIKE '%nextval(%' FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON (c.relnamespace = n.oid) JOIN pg_catalog.pg_attribute a ON (c.oid = a.attrelid) JOIN pg_catalog.pg_type t ON (a.atttypid = t.oid) LEFT JOIN pg_catalog.pg_attrdef d ON (d.adrelid = a.attrelid AND d.adnum = a.attnum) JOIN (SELECT 16913 AS oid , 1 AS attnum UNION ALL SELECT 16913, 2 UNION ALL SELECT 16913, 3 UNION ALL SELECT 16913, 4) vals ON (c.oid = vals.oid AND a.attnum = vals.attnum) 
+2025-04-01 12:57:09.571 UTC [47] LOG:  execute <unnamed>: SHOW TRANSACTION ISOLATION LEVEL
+2025-04-01 12:57:16.374 UTC [45] LOG:  execute <unnamed>: SHOW TRANSACTION ISOLATION LEVEL
+2025-04-01 12:57:16.384 UTC [45] LOG:  execute <unnamed>: select current_database() as a, current_schemas(false) as b
+2025-04-01 12:57:16.395 UTC [45] LOG:  execute <unnamed>: SELECT t.*
+	FROM public.medias t
+	LIMIT 501
+2025-04-01 12:57:16.406 UTC [45] LOG:  execute <unnamed>: SHOW TRANSACTION ISOLATION LEVEL
+2025-04-01 12:57:51.591 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:57:51.592 UTC [36] LOG:  execute __asyncpg_stmt_19__: SELECT follows.following_id 
+	FROM follows 
+	WHERE follows.follower_id = $1::INTEGER
+2025-04-01 12:57:51.592 UTC [36] DETAIL:  Parameters: $1 = '2'
+2025-04-01 12:57:51.595 UTC [36] LOG:  statement: COMMIT;
+2025-04-01 12:57:51.601 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:57:51.613 UTC [37] LOG:  execute __asyncpg_stmt_1a__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id 
+	WHERE tweets.author_id IN ($1::INTEGER, $2::INTEGER) ORDER BY (SELECT count(likes.id) AS count_1 
+	FROM likes 
+	WHERE likes.tweet_id = tweets.id) DESC
+2025-04-01 12:57:51.613 UTC [37] DETAIL:  Parameters: $1 = '1', $2 = '3'
+2025-04-01 12:57:51.906 UTC [37] LOG:  statement: COMMIT;
+2025-04-01 12:58:27.073 UTC [49] LOG:  execute <unnamed>: SET extra_float_digits = 3
+2025-04-01 12:58:27.073 UTC [49] LOG:  execute <unnamed>: SET application_name = ''
+2025-04-01 12:58:27.076 UTC [49] LOG:  execute <unnamed>: select version()
+2025-04-01 12:58:27.081 UTC [49] LOG:  execute <unnamed>: SET application_name = 'PyCharm 2022.2.3'
+2025-04-01 12:58:27.098 UTC [49] LOG:  execute <unnamed>: select current_database() as a, current_schemas(false) as b
+2025-04-01 12:58:27.105 UTC [49] LOG:  execute <unnamed>: SELECT t.*
+	FROM public.tweets t
+	LIMIT 501
+2025-04-01 12:58:27.115 UTC [49] LOG:  execute <unnamed>: SELECT c.oid, a.attnum, a.attname, c.relname, n.nspname, a.attnotnull OR (t.typtype = 'd' AND t.typnotnull), a.attidentity != '' OR pg_catalog.pg_get_expr(d.adbin, d.adrelid) LIKE '%nextval(%' FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON (c.relnamespace = n.oid) JOIN pg_catalog.pg_attribute a ON (c.oid = a.attrelid) JOIN pg_catalog.pg_type t ON (a.atttypid = t.oid) LEFT JOIN pg_catalog.pg_attrdef d ON (d.adrelid = a.attrelid AND d.adnum = a.attnum) JOIN (SELECT 16913 AS oid , 1 AS attnum UNION ALL SELECT 16913, 2 UNION ALL SELECT 16913, 3 UNION ALL SELECT 16913, 4) vals ON (c.oid = vals.oid AND a.attnum = vals.attnum) 
+2025-04-01 12:58:27.134 UTC [49] LOG:  execute <unnamed>: SHOW TRANSACTION ISOLATION LEVEL
+2025-04-01 12:58:44.807 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:58:44.811 UTC [36] LOG:  execute __asyncpg_stmt_10__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id = $1::INTEGER
+2025-04-01 12:58:44.811 UTC [36] DETAIL:  Parameters: $1 = '3'
+2025-04-01 12:58:44.815 UTC [36] LOG:  statement: COMMIT;
+2025-04-01 12:58:44.817 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:58:44.819 UTC [37] LOG:  execute __asyncpg_stmt_1b__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id IN ($1::INTEGER)
+2025-04-01 12:58:44.819 UTC [37] DETAIL:  Parameters: $1 = '2'
+2025-04-01 12:58:44.819 UTC [37] LOG:  statement: COMMIT;
+2025-04-01 12:58:44.820 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:58:44.821 UTC [36] LOG:  execute __asyncpg_stmt_e__: SELECT users.id, users.name, users.avatar, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1 
+	FROM users LEFT OUTER JOIN follows AS follows_1 ON users.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users.id = follows_2.following_id 
+	WHERE users.id IN ($1::INTEGER, $2::INTEGER)
+2025-04-01 12:58:44.821 UTC [36] DETAIL:  Parameters: $1 = '2', $2 = '1'
+2025-04-01 12:58:44.822 UTC [36] LOG:  statement: COMMIT;
+2025-04-01 12:58:52.563 UTC [37] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:58:52.564 UTC [37] LOG:  execute __asyncpg_stmt_11__: SELECT follows.following_id 
+	FROM follows 
+	WHERE follows.follower_id = $1::INTEGER
+2025-04-01 12:58:52.564 UTC [37] DETAIL:  Parameters: $1 = '2'
+2025-04-01 12:58:52.573 UTC [37] LOG:  statement: COMMIT;
+2025-04-01 12:58:52.579 UTC [36] LOG:  statement: BEGIN ISOLATION LEVEL READ COMMITTED;
+2025-04-01 12:58:52.596 UTC [36] LOG:  execute __asyncpg_stmt_12__: SELECT tweets.id, tweets.content, tweets.author_id, tweets.time_posted, follows_1.id AS id_1, follows_1.follower_id, follows_1.following_id, follows_2.id AS id_2, follows_2.follower_id AS follower_id_1, follows_2.following_id AS following_id_1, users_1.id AS id_3, users_1.name, users_1.avatar, medias_1.id AS id_4, medias_1.file, medias_1.tweet_id, follows_3.id AS id_5, follows_3.follower_id AS follower_id_2, follows_3.following_id AS following_id_2, follows_4.id AS id_6, follows_4.follower_id AS follower_id_3, follows_4.following_id AS following_id_3, users_2.id AS id_7, users_2.name AS name_1, users_2.avatar AS avatar_1, likes_1.id AS id_8, likes_1.user_id, likes_1.tweet_id AS tweet_id_1 
+	FROM tweets LEFT OUTER JOIN users AS users_1 ON users_1.id = tweets.author_id LEFT OUTER JOIN follows AS follows_1 ON users_1.id = follows_1.follower_id LEFT OUTER JOIN follows AS follows_2 ON users_1.id = follows_2.following_id LEFT OUTER JOIN medias AS medias_1 ON tweets.id = medias_1.tweet_id LEFT OUTER JOIN likes AS likes_1 ON tweets.id = likes_1.tweet_id LEFT OUTER JOIN users AS users_2 ON users_2.id = likes_1.user_id LEFT OUTER JOIN follows AS follows_3 ON users_2.id = follows_3.follower_id LEFT OUTER JOIN follows AS follows_4 ON users_2.id = follows_4.following_id 
+	WHERE tweets.author_id IN ($1::INTEGER, $2::INTEGER) ORDER BY (SELECT count(likes.id) AS count_1 
+	FROM likes 
+	WHERE likes.tweet_id = tweets.id) DESC
+2025-04-01 12:58:52.596 UTC [36] DETAIL:  Parameters: $1 = '1', $2 = '3'
+2025-04-01 12:58:52.895 UTC [36] LOG:  statement: COMMIT;
+2025-04-01 12:59:05.258 UTC [30] LOG:  checkpoint starting: time
+2025-04-01 12:59:06.007 UTC [30] LOG:  checkpoint complete: wrote 8 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.732 s, sync=0.005 s, total=0.750 s; sync files=8, longest=0.002 s, average=0.001 s; distance=3 kB, estimate=3 kB; lsn=0/1B41AE0, redo lsn=0/1B41A88
+2025-04-01 12:59:08.446 UTC [1] LOG:  received fast shutdown request
+2025-04-01 12:59:08.447 UTC [1] LOG:  aborting any active transactions
+2025-04-01 12:59:08.449 UTC [1] LOG:  background worker "logical replication launcher" (PID 35) exited with exit code 1
+2025-04-01 12:59:08.450 UTC [30] LOG:  shutting down
+2025-04-01 12:59:08.450 UTC [30] LOG:  checkpoint starting: shutdown immediate
+2025-04-01 12:59:08.453 UTC [30] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.004 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=3 kB; lsn=0/1B41B58, redo lsn=0/1B41B58
+2025-04-01 12:59:08.455 UTC [1] LOG:  database system is shut down

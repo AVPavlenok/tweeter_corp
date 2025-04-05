@@ -31,7 +31,7 @@ def create_app(engine, session):
     @app.post("/api/tweets")
     async def tweets(tweet: BaseTweet, request: Request) -> dict:
         if request.headers.get("Api-Key") == 'test':
-            client = 1
+            client = 2
         else:
             client = int(request.headers.get("Api-Key"))
         new_tweet = Tweet(content=tweet.tweet_data, author_id=client)
@@ -48,7 +48,7 @@ def create_app(engine, session):
     @app.post("/api/medias")
     async def medias(request: Request, file: UploadFile):
         if request.headers.get("Api-Key") == 'test':
-            client = 1
+            client = 2
         else:
             client = int(request.headers.get("Api-Key"))
         file_dir = os.path.join(os.curdir, "media", str(client))
@@ -73,7 +73,7 @@ def create_app(engine, session):
     @app.delete("/api/tweets/{tweet_id}")
     async def tweets(tweet_id: int, request: Request):
         if request.headers.get("Api-Key") == 'test':
-            client = 1
+            client = 2
         else:
             client = int(request.headers.get("Api-Key"))
         async with session.begin():
@@ -92,7 +92,7 @@ def create_app(engine, session):
     @app.post("/api/tweets/{tweet_id}/likes")
     async def likes(tweet_id: int, request: Request):
         if request.headers.get("Api-Key") == 'test':
-            client = 1
+            client = 2
         else:
             client = int(request.headers.get("Api-Key"))
         async with session.begin():
@@ -114,7 +114,7 @@ def create_app(engine, session):
     @app.delete("/api/tweets/{tweet_id}/likes")
     async def likes(tweet_id: int, request: Request):
         if request.headers.get("Api-Key") == 'test':
-            client = 1
+            client = 2
         else:
             client = int(request.headers.get("Api-Key"))
         async with session.begin():
@@ -128,7 +128,7 @@ def create_app(engine, session):
     @app.post("/api/users/{user_id}/follow")
     async def follows(user_id: int, request: Request):
         if request.headers.get("Api-Key") == 'test':
-            client = 1
+            client = 2
         else:
             client = int(request.headers.get("Api-Key"))
         if user_id == client:
@@ -147,7 +147,7 @@ def create_app(engine, session):
     @app.delete("/api/users/{user_id}/follow")
     async def follows(user_id: int, request: Request):
         if request.headers.get("Api-Key") == 'test':
-            client = 1
+            client = 2
         else:
             client = int(request.headers.get("Api-Key"))
         if user_id == client:
@@ -176,7 +176,7 @@ def create_app(engine, session):
                 "body": request.headers.get("Api-Key")
             }
         if request.headers.get("Api-Key") == 'test':
-            client = 1
+            client = 2
         else:
             client = int(request.headers.get("Api-Key"))
         async with session.begin():
@@ -211,7 +211,7 @@ def create_app(engine, session):
     @app.get("/api/users/me")
     async def users(request: Request):
         if request.headers.get("Api-Key") == 'test':
-            client = 1
+            client = 2
         else:
             client = int(request.headers.get("Api-Key"))
         async with session.begin():
