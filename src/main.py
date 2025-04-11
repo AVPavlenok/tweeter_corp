@@ -173,7 +173,6 @@ def create_app(engine, session):
                 "result": False,
                 "error_type": "ApiKeyError",
                 "error_message": "There's not Api-key in request",
-                "body": request.headers.get("Api-Key")
             }
         if request.headers.get("Api-Key") == 'test':
             client = 2
@@ -184,6 +183,7 @@ def create_app(engine, session):
                 select(Follow.following_id).where(Follow.follower_id == client)
             )
             follow_list = follows.scalars().all()
+            follow_list.append(client)
         async with session.begin():
             tweets = await session.execute(
                 select(Tweet)
